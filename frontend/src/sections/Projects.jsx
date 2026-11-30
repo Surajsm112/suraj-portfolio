@@ -37,6 +37,7 @@ export default function Projects() {
               <motion.li layout key={p.id} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.25 }}>
                 <button type="button" className={`panel project-card tone-${tones[projects.indexOf(p) % tones.length]}`} onClick={() => setSelected(p)} aria-haspopup="dialog" aria-label={`${p.title}: view details`}>
                   <span className="tile-icon lg"><Icon name={p.icon} size={26} /></span>
+                  {p.liveUrl && <span className="live-tag"><i /> Live</span>}
                   <h3>{p.title}</h3>
                   <p>{p.summary}</p>
                   <span className="badge-row">{p.tech.slice(0, 3).map((t) => <TechBadge key={t} name={t} />)}</span>

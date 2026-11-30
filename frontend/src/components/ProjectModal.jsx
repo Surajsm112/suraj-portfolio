@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import { Icon } from '../utils/icons';
 import TechBadge from './TechBadge';
 
@@ -67,6 +67,12 @@ export default function ProjectModal({ project, onClose }) {
           <h3 id="modal-title">{project.title}</h3>
         </div>
 
+        {project.liveUrl && (
+          <a className="btn btn-primary btn-sm modal-live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={16} aria-hidden="true" />
+            <span>Open live app</span>
+          </a>
+        )}
         <section>
           <h4>Overview</h4>
           <p>{project.overview}</p>
@@ -92,7 +98,7 @@ export default function ProjectModal({ project, onClose }) {
           {showImpact ? <p>{project.impact}</p> : <p className="muted">No verified metrics published for this project yet.</p>}
         </section>
 
-        <p className="modal-note">Sanitized case study — confidential client details, hostnames and source code are intentionally omitted.</p>
+        {!project.liveUrl && <p className="modal-note">Sanitized case study — confidential client details, hostnames and source code are intentionally omitted.</p>}
       </motion.div>
     </motion.div>
   );

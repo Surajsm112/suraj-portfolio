@@ -1,6 +1,28 @@
 // Case studies drawn from the resume. `impact` is only displayed when `impactVerified` is true.
 export const projects = [
   {
+    id: 'report-generator',
+    title: 'Report Generator',
+    icon: 'BarChart3',
+    summary: 'Upload an Excel or CSV file and get seven interactive, shareable HTML reports with charts, filters and tables.',
+    overview:
+      'A hosted web app that turns Excel, CSV and text files into seven different interactive reports — executive dashboard, data explorer, data-quality insights and more — each downloadable as a single self-contained HTML file.',
+    tech: ['Web App', 'Excel / CSV', 'Data Reports', 'Charts'],
+    highlights: [
+      'Automatic detection of number, date, category and text columns.',
+      'Filters, search, sorting and a chart builder inside each report.',
+      'Test-case sheets (steps, expected results, Pass / Fail) become client-ready reports.',
+      'Preview in the browser, download one report or all as a ZIP.',
+      'No sign-up; uploads are deleted from the server after an hour.',
+    ],
+    contribution: 'Developed the application and deployed it on Render.', // edit to describe exactly what you built
+    challenges:
+      'Making arbitrary spreadsheets produce meaningful reports: detecting column types and date formats automatically and keeping each report a single shareable file.',
+    impact: '',
+    impactVerified: false,
+    liveUrl: 'https://report-generator-1fl2.onrender.com/',
+  },
+  {
     id: 'email-delivery',
     title: 'High-Performance Email Delivery System',
     icon: 'Mail',
